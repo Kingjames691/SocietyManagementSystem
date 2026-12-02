@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="reg.css">
+</head>
+<body>
+  
+</body>
+</html>
+
+<nav>
+  <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="contact.html">Contact us</a></li>          
+      <li><a href="reg.html"class="active">Sign up</a></li>
+  </ul>
+</nav>
+
+</header>
+
+
+
+
+
+<form action="action_page.php">
+    <div class="container">
+      <h1>Login</h1>
+      <p>Login to an existing account.</p>
+      <hr>
+  
+      <label for="email"><b>Email</b></label>
+      <input type="text" placeholder="Enter Email" name="email" id="email" required>
+
+
+  
+      <label for="pswrd"><b>Password</b></label>
+      <input type="password" placeholder="Enter Password" name="pswrd" id="pswrd" required>
+
+
+      <!-- toggles password visability -->
+      <input type="checkbox" onclick="pswVisability()">Show Password 
+      <br>
+      <br>
+      <br>
+      
+
+
+  
+
+      <hr>
+  
+     
+      <button type="submit" class="regbtn">Login</button>
+    </div>
+  
+    <div class="container signin">
+      <p>Need to create an account?? <a href="reg.html">Register</a>.</p>
+    </div>
+  </form>
+
+
+
+  <script>
+    function pswVisability() {
+  var x = document.getElementById("pswrd");
+ 
+
+  if (x.type === "password") {
+    x.type = "text";
+  } else {
+    x.type = "password";
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+  </script>

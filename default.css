@@ -113,7 +113,7 @@ div.codebox {
     margin-top: 15px;
     padding: 12px 20px;
     width: 95%;
-    background-color:#98c7b7;
+    background-color:#24cc94;
     border: 2px solid grey;
     border-radius: 12px;
     cursor: pointer;
@@ -124,6 +124,13 @@ div.codebox {
     font-size: 15px;
     font-weight: 650px;
 }
+
+
+
+.join button:hover{
+    background-color: #52b494;
+}
+                  
 
 .join a{
     text-decoration: none;
