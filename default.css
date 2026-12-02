@@ -122,5 +122,9 @@ div.codebox {
     color:aliceblue;
     font-family: "Instrument Sans", sans-serif;
     font-size: 15px;
-    font-weight: 650px
+    font-weight: 650px;
+}
+
+.join a{
+    text-decoration: none;
 }

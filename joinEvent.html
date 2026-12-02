@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Keele Events</title>
+
+        <link rel="stylesheet" href="default.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css">
+        <script type="importmap">
+            {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"}}
+        </script>
+    </head>
+
+
+    <body>
+        <header>
+            <h1>Join an event</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html" >Home</a></li>
+                    <li><a href="events.html" class="active">Events</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                    
+                    <li><a href="reg.html">Sign up</a></li>
+                </ul>
+            </nav>
+            
+        </header>
+
+        <main>
+
+            <div id="map" style="height: 400px"></div>
+            <p id="demo"></p>
+
+            <script type="module">
+                import {LeafletMap, TileLayer, Marker} from 'leaflet';
+
+                //converts the location written into latitude and longitude that the map api can use
+                async function geocodeAddress(address) {
+                    const url =
+                        `https://nominatim.openstreetmap.org/search` +
+                        `?format=json&q=${encodeURIComponent(address)}`;
+
+                    const response = await fetch(url);
+                    const results = await response.json();
+
+                    if (!results.length) {
+                        throw new Error("Location not found");
+                    }
+
+                    return {
+                        latitude: parseFloat(results[0].lat),
+                        longitude: parseFloat(results[0].lon)
+                    };
+                }
+
+
+                //need code to find users location that will go here (current code doesnt work rip)
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(showPosition);
+                } else { 
+                    document.getElementById("demo").innerHTML =
+                    "Geolocation is not supported by this browser.";
+                }
+
+                function showPosition(position) {
+                    document.getElementById("demo").innerHTML =
+                    "Latitude: " + position.coords.latitude + "<br>" +
+                    "Longitude: " + position.coords.longitude;
+                }
+
+
+                //sets the location and then converts it into latitude and longitude
+                let eventLocation = "keele university";
+                geocodeAddress(eventLocation)
+
+                .then(location => {
+                    //this is the actual map (might change to a different api at some point)
+                    const map = new LeafletMap('map').setView([location.latitude, location.longitude], 15);
+
+                    new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                    }).addTo(map);
+
+                    //markers for the map
+                    new Marker([location.latitude, location.longitude]).addTo(map)
+                        .bindPopup(eventLocation)
+                        .openPopup();
+
+                    //this marker will display the users current location when that code is working
+                    new Marker([53.0091914163157, -2.372443813840954]).addTo(map)
+                        .bindPopup("Your location")
+                        .openPopup();
+                })
+                .catch(error => {
+                    console.error(error);
+                });    
+            </script>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,43 @@
+main h3 {
+    text-align: center;
+    color: rgb(0, 0, 0);
+    font-weight: 300;
+    font-size: 1.2em;
+    padding-left: 50px
+}
+
+.details{
+    display: flex;
+    flex-direction: column;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.details input {
+    border: 2px solid lightgrey;
+    border-radius: 12px;
+    padding: 8px 10px;
+    width: 90%;
+    padding-left: 10px
+}
+    
+.details textarea {
+    border: 2px solid lightgrey;
+    border-radius: 12px;
+    padding: 8px 10px;
+    width: 90%;
+    padding-left: 10px;
+    margin-top: 10px
+}
+
+.details input[type="submit"]{   
+    border: 2px solid lightgrey;
+    border-radius: 12px;
+    padding: 8px 10px;
+    width: 95%;
+    padding-left: 10px;
+    background-color: #174d3b;
+    color: aliceblue;
+    font-weight: 400;
+    margin-top: 20px
+}
