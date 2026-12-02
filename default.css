@@ -125,6 +125,13 @@ div.codebox {
     font-weight: 650px;
 }
 
+
+
+.join button:hover{
+    opacity:1;
+}
+                  
+
 .join a{
     text-decoration: none;
 }
