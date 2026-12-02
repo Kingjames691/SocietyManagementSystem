@@ -41,3 +41,10 @@ main h3 {
     font-weight: 400;
     margin-top: 20px
 }
+
+.map{
+    border: 2px solid lightgrey;
+    border-radius: 12px;
+    width: 50%;
+    margin: 0 auto;
+}
