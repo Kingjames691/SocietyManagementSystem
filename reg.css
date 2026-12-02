@@ -37,7 +37,7 @@ hr {
 
 /* Styles the big reigister button */
 .regbtn {
-  background-color: #471377;
+  background-color:#174d3b ;
   color: white;
   padding: 16px 20px;
   margin: 8px 0;
@@ -53,7 +53,7 @@ hr {
 
 /* makes the a tag blue*/
 a {
-  color: dodgerblue;
+  color: rgb(75, 147, 219);
 }
 
 /* Set a gray background */
