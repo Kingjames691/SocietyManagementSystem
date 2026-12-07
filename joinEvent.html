@@ -33,7 +33,8 @@
         <main>
 
             <div id="map" class="map" style="height: 300px"></div>
-            <p id="demo"></p>
+            <h3 id="EventName"></h3>
+            <h3 id="EventDesc"></h3>
 
             <script type="module">
                 import {LeafletMap, TileLayer, Marker} from 'leaflet';
@@ -78,6 +79,11 @@
                 .catch(error => {
                     console.error(error);
                 });
+
+                let EventName = "name";
+                document.getElementById("EventName").innerHTML = EventName;
+                let EventDesc = "desc";
+                document.getElementById("EventDesc").innerHTML = EventDesc;
             </script>
         </main>
     </body>
