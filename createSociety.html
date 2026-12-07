@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keele Events</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="default.css">
+    <link rel="stylesheet" href="event.css">
+</head>
+
+<body>
+<header>
+    <h1>Create a Society</h1>
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="events.html" >Events</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="reg.html">Sign up</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h3>Enter your Society details below.</h3>
+    <form action="createEvent.php" class="details" method="POST"> 
+        <label for="name">Name</label><br>
+        <input type="text" id="name" name="Society name" placeholder="Society name"><br>
+        <textarea name="message" rows="10" cols="40" placeholder="Enter the Society description"></textarea><br>
+        <label for="location">Location</label><br>
+        <input type="text" id="location" name="location" placeholder="Society location"><br>
+        <input type="submit" value="Submit">
+    </form>
+</main>
+</body>
+</html>
