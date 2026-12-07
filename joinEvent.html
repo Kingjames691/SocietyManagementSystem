@@ -35,6 +35,7 @@
             <div id="map" class="map" style="height: 300px"></div>
             <h3 id="EventName"></h3>
             <h3 id="EventDesc"></h3>
+            <p id="list"></p>
 
             <script type="module">
                 import {LeafletMap, TileLayer, Marker} from 'leaflet';
@@ -60,7 +61,7 @@
 
 
                 //sets the location and then converts it into latitude and longitude
-                let eventLocation = "keele university";
+                let eventLocation = listCookies("0");
                 geocodeAddress(eventLocation)
 
                 .then(location => {
@@ -71,7 +72,13 @@
                         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                     }).addTo(map);
 
-                    //markers for the map
+
+                    //gets event details to show 
+                    let EventName = listCookies("1");
+                    document.getElementById("EventName").innerHTML = EventName;
+                    let EventDesc = listCookies("2");
+                    document.getElementById("EventDesc").innerHTML = EventDesc;
+                    //marker for the map
                     new Marker([location.latitude, location.longitude]).addTo(map)
                         .bindPopup(eventLocation)
                         .openPopup();
@@ -80,10 +87,19 @@
                     console.error(error);
                 });
 
-                let EventName = "name";
-                document.getElementById("EventName").innerHTML = EventName;
-                let EventDesc = "desc";
-                document.getElementById("EventDesc").innerHTML = EventDesc;
+                function listCookies(num) {
+                    let result = document.cookie;
+                    result = result.split("=");
+                    result.shift();
+                    for (let i = 0; i < 3; i++) {
+                        result[i] = result[i].split(";");
+                        if(result[i].length != 1){
+                            result[i] = result[i].slice(0, -1);
+                        }
+                    }
+                    console.log(result)
+                    return result[num]
+                }
             </script>
         </main>
     </body>
