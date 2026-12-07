@@ -27,15 +27,35 @@
 </header>
 
 <main>
+    <script>
+        let eventName = "eventName", eventDescription = "eventDescription", eventLocation = "eventLocation";
+
+        function formChanged(eventDetail){
+            eventDetail = document.getElementById(eventDetail).value;
+            console.log(eventDetail);
+            return eventDetail
+        }
+
+        function setCookies(eventName, eventDescription, eventLocation){
+            console.log(eventName, eventDescription, eventLocation)
+            document.cookie = "eventName=" + eventName;
+            document.cookie = "eventDescription=" + eventDescription;
+            document.cookie = "eventLocation=" + eventLocation;
+        }
+    </script>
+
     <h3>Enter your event details below.</h3>
-    <form action="createEvent.php" class="details" method="POST"> 
-        <label for="name">Name</label><br>
-        <input type="text" id="name" name="eventName" placeholder="Event name"><br>
-        <textarea name="message" rows="10" cols="40" placeholder="Enter the event description"></textarea><br>
-        <label for="location">Location</label><br>
-        <input type="text" id="location" name="location" placeholder="Event location"><br>
-        <input type="submit" value="Submit">
-    </form>
+    <div class="details">
+        <label for="eventName">Name</label><br>
+        <input type="text" id="eventName" name="eventName" placeholder="Event name" onkeyup="eventName= formChanged('eventName')"><br>
+        <label for="eventDescription">Description</label><br>
+        <textarea type="text" id="eventDescription" name="eventDescription" rows="10" cols="40" placeholder="Enter the event description" onkeyup="eventDescription = formChanged('eventDescription')"></textarea><br>
+        <label for="eventLocation">Location</label><br>
+        <input type="text" id="eventLocation" name="eventLocation" placeholder="Event location" onkeyup="eventLocation = formChanged('eventLocation')"><br>
+        <input type="submit" value="Submit" onclick="setCookies(eventName, eventDescription, eventLocation)">
+    </div>
+
+    <p id="list"></p>
 </main>
 </body>
 </html>
