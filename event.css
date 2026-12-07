@@ -31,12 +31,12 @@ main h3 {
 }
 
 .details input[type="submit"]{   
-    border: 2px solid lightgrey;
+    border: 2px solid #1f644d;
     border-radius: 12px;
     padding: 8px 10px;
     width: 95%;
     padding-left: 10px;
-    background-color: #174d3b;
+    background-color: #24cc94;
     color: aliceblue;
     font-weight: 400;
     margin-top: 20px
