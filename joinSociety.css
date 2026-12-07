@@ -1,0 +1,141 @@
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    align-items: flex-start;
+    gap: 35px;
+}
+
+ul {
+    list-style-type: none;
+    justify-content: right;
+    margin: 0;
+    gap: 25px;
+    width: 100%;
+    background-color: #ffffff;
+    display: flex;
+    box-sizing: border-box;
+}
+
+ul li a {
+    font-family: "Instrument Sans", sans-serif;
+    font-weight: 500;
+    font-size: 17px;
+    display: block;
+    color: #000000;
+    text-align: center;
+    padding: 15px 30px;
+    text-decoration: none;
+    transition: background-color 0.4s ease;
+}
+
+body {
+    margin: 0; /*removes whitespace from edges*/
+    font-family: "Instrument Sans", sans-serif;
+}
+
+@keyframes headerAnimation {
+    from {backgrund-color: black;}
+    to {backgrund-color: #174d3b;}
+}
+
+h1 {
+    font-family: "Instrument Sans", sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    color: #174d3b;
+    padding-left: 50px;
+    animation-name: headerAnimation;
+    animation-duration: 5s;
+}
+
+ul li a.active {
+    color: #174d3b;
+  }
+
+main h1 {
+    text-align: center;
+    font-size: 26px;
+    padding-top: 60px;
+    font-weight: 600;
+}
+
+main h2 {
+    text-align: center;
+    font-size: 18px;
+    padding-top: 15px;
+    font-weight: 500;
+    padding-left: 50px;
+    color: rgb(188, 182, 182);
+}
+
+div.codebox {
+    text-align: center;
+}
+
+/*Enter society code box*/
+.joinSociety{
+    max-width: 1000px;
+    max-height: 800px;
+    border: 1px solid grey;
+    border-radius: 8px;
+    margin: 0 auto;
+    padding-left: 10px;
+}
+
+.joinSociety p {
+    color: #174d3b;
+}
+
+/*Text box*/
+.joinSociety input {
+    border: 2px solid lightgrey;
+    border-radius: 12px;
+    padding: 8px 10px;
+    width: 90%;
+    padding-left: 10px
+}
+
+/*Join button*/
+.joinSociety button {
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto; 
+    margin-top: 20px;
+    padding: 12px 20px;
+    width: 30%;
+    background-color:#24cc94;
+    border: 2px solid #1f644d;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-bottom: 15px;
+    color:aliceblue;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 650px;
+    overflow: hidden
+    
+}
+
+
+
+.joinSociety button:hover{
+    background-color: #52b494;
+}
+                  
+
+.joinSociety a{
+    text-decoration: none;
+}
+
+
+

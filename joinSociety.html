@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Keele Events</title>
+
+        <link rel="stylesheet" href="default.css">
+        <link rel="stylesheet" href="event.css">
+        <link rel="stylesheet" href="joinSociety.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css">
+        <script type="importmap">
+            {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"}}
+        </script>
+    </head>
+
+
+    <body>
+        <header>
+            <h1>Join a Society</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html"class="active" >Home</a></li>
+                    <li><a href="events.html" >Events</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                    
+                    <li><a href="reg.html">Sign up</a></li>
+                </ul>
+            </nav>
+            
+        </header>
+
+        <main>
+
+            <div id="map" class="map" style="height: 300px"></div>
+            <h3 id="SocietyName"></h3>
+            <h3 id="SocietyDesc"></h3>
+
+            <script type="module">
+                import {LeafletMap, TileLayer, Marker} from 'leaflet';
+
+                //converts the location written into latitude and longitude that the map api can use
+                async function geocodeAddress(address) {
+                    const url =
+                        `https://nominatim.openstreetmap.org/search` +
+                        `?format=json&q=${encodeURIComponent(address)}`;
+
+                    const response = await fetch(url);
+                    const results = await response.json();
+
+                    if (!results.length) {
+                        throw new Error("Location not found");
+                    }
+
+                    return {
+                        latitude: parseFloat(results[0].lat),
+                        longitude: parseFloat(results[0].lon)
+                    };
+                }
+
+
+                //sets the location and then converts it into latitude and longitude
+                let eventLocation = "keele university";
+                geocodeAddress(eventLocation)
+
+                .then(location => {
+                    //this is the actual map (might change to a different api at some point)
+                    const map = new LeafletMap('map').setView([location.latitude, location.longitude], 15);
+
+                    new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                    }).addTo(map);
+
+                    //markers for the map
+                    new Marker([location.latitude, location.longitude]).addTo(map)
+                        .bindPopup(eventLocation)
+                        .openPopup();
+                })
+                .catch(error => {
+                    console.error(error);
+                });
+
+                let EventName = "name";
+                document.getElementById("Societyname").innerHTML = EventName;
+                let EventDesc = "desc";
+                document.getElementById("SocietyDesc").innerHTML = EventDesc;
+            </script>
+              
+        <h1>Join a society</h1>
+        <div  class="joinSociety">
+            <button type="button">Music</button>
+            <button type="button">Games</button>
+            <button type="button">Religion</button>
+            <button type="button">Academic</button>
+            <button type="button">Media</button>
+            <button type="button">Political</button>
+            <button type="button">Performing arts</button>
+            <button type="button">Careers</button>
+            <button type="button">Activities</button>
+            <button type="button">Science</button>
+        </div>
+
+
+
+
+        </main>
+    </body>
+</html>
