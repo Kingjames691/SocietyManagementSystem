@@ -32,7 +32,7 @@
 
         <main>
 
-            <div id="map" class="map" style="height: 500px"></div>
+            <div id="map" class="map" style="height: 300px"></div>
             <p id="demo"></p>
 
             <script type="module">
@@ -58,20 +58,6 @@
                 }
 
 
-                //need code to find users location that will go here (current code doesnt work rip)
-                function showPosition(position) {
-                    document.getElementById("demo").innerHTML =
-                    "Latitude: " + position.coords.latitude + "<br>" +
-                    "Longitude: " + position.coords.longitude;
-                    let lat = position.coords.latitude;
-                    let lon = position.coords.longitude;
-                    lat = lat.toString();
-                    lon = lon.toString();
-                    let result = lat + ", " + lon;
-                    return result;
-                }
-
-
                 //sets the location and then converts it into latitude and longitude
                 let eventLocation = "keele university";
                 geocodeAddress(eventLocation)
@@ -88,22 +74,10 @@
                     new Marker([location.latitude, location.longitude]).addTo(map)
                         .bindPopup(eventLocation)
                         .openPopup();
-
-                    //this marker will display the users current location when that code is working
-                    if (navigator.geolocation) {
-                        //function is returning undefined and its the only issue with this code rn
-                        console.log(navigator.geolocation.getCurrentPosition(showPosition));
-                        new Marker([navigator.geolocation.getCurrentPosition(showPosition)]).addTo(map)
-                        .bindPopup("Your location")
-                        .openPopup();
-                    } else { 
-                        document.getElementById("demo").innerHTML =
-                        "Geolocation is not supported by this browser.";
-                    }
                 })
                 .catch(error => {
                     console.error(error);
-                });    
+                });
             </script>
         </main>
     </body>
