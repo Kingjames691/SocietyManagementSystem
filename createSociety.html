@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keele Events</title>
+    <title>Keele societys</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,11 +15,11 @@
 
 <body>
 <header>
-    <h1>Create a Society</h1>
+    <h1>Create an society</h1>
     <nav>
         <ul>
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="events.html" >Events</a></li>
+            <li><a href="index.html" >Home</a></li>
+            <li><a href="events.html" class="active">Events</a></li>
             <li><a href="contact.html">Contact us</a></li>
             <li><a href="reg.html">Sign up</a></li>
         </ul>
@@ -27,15 +27,35 @@
 </header>
 
 <main>
-    <h3>Enter your Society details below.</h3>
-    <form action="createEvent.php" class="details" method="POST"> 
-        <label for="name">Name</label><br>
-        <input type="text" id="name" name="Society name" placeholder="Society name"><br>
-        <textarea name="message" rows="10" cols="40" placeholder="Enter the Society description"></textarea><br>
-        <label for="location">Location</label><br>
-        <input type="text" id="location" name="location" placeholder="Society location"><br>
-        <input type="submit" value="Submit">
-    </form>
+    <script>
+        let societyName = "societyName", societyDescription = "societyDescription", societyLocation = "societyLocation";
+
+        function formChanged(societyDetail){
+            societyDetail = document.getElementById(societyDetail).value;
+            console.log(societyDetail);
+            return societyDetail
+        }
+
+        function setCookies(societyName, societyDescription, societyLocation){
+            console.log(societyName, societyDescription, societyLocation)
+            document.cookie = "societyName=" + societyName;
+            document.cookie = "societyDescription=" + societyDescription;
+            document.cookie = "societyLocation=" + societyLocation;
+        }
+    </script>
+
+    <h3>Enter your society details below.</h3>
+    <div class="details">
+        <label for="societyName">Location</label><br>
+        <input type="text" id="societyName" name="societyName" placeholder="society Location" onkeyup="societyName= formChanged('societyName')"><br>
+        <label for="societyDescription">Description</label><br>
+        <textarea type="text" id="societyDescription" name="societyDescription" rows="10" cols="40" placeholder="Enter the society description" onkeyup="societyDescription = formChanged('societyDescription')"></textarea><br>
+        <label for="societyLocation">Name</label><br>
+        <input type="text" id="societyLocation" name="societyLocation" placeholder="society Name" onkeyup="societyLocation = formChanged('societyLocation')"><br>
+        <input type="submit" value="Submit" onclick="setCookies(societyName, societyDescription, societyLocation)">
+    </div>
+
+    <p id="list"></p>
 </main>
 </body>
 </html>

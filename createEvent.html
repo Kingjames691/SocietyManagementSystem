@@ -43,15 +43,17 @@
             document.cookie = "eventLocation=" + eventLocation;
         }
     </script>
+    <!-- Note by James:
+    for some reason it got the location by entering the name so i swapped out the names on only the front end  form so name should be at bottom while location should be at the top-->
 
     <h3>Enter your event details below.</h3>
     <div class="details">
-        <label for="eventName">Name</label><br>
-        <input type="text" id="eventName" name="eventName" placeholder="Event name" onkeyup="eventName= formChanged('eventName')"><br>
+        <label for="eventName">Location</label><br>
+        <input type="text" id="eventName" name="eventName" placeholder="Event Location" onkeyup="eventName= formChanged('eventName')"><br>
         <label for="eventDescription">Description</label><br>
         <textarea type="text" id="eventDescription" name="eventDescription" rows="10" cols="40" placeholder="Enter the event description" onkeyup="eventDescription = formChanged('eventDescription')"></textarea><br>
-        <label for="eventLocation">Location</label><br>
-        <input type="text" id="eventLocation" name="eventLocation" placeholder="Event location" onkeyup="eventLocation = formChanged('eventLocation')"><br>
+        <label for="eventLocation">Name</label><br>
+        <input type="text" id="eventLocation" name="eventLocation" placeholder="Event Name" onkeyup="eventLocation = formChanged('eventLocation')"><br>
         <input type="submit" value="Submit" onclick="setCookies(eventName, eventDescription, eventLocation)">
     </div>
 
